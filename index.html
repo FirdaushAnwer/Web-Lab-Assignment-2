@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Registration Form</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="card" id="formCard">
+      <h1>Online Registration</h1>
+      <p>All fields are required.</p>
+      <form id="regForm" action="submit.php" method="post" novalidate>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" maxlength="60" autocomplete="name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" maxlength="100" autocomplete="email">
+
+        <label for="phone">Mobile Number (10 digits)</label>
+        <input type="tel" id="phone" name="phone" maxlength="10" autocomplete="tel-national">
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob">
+
+        <fieldset>
+          <legend>Gender</legend>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </fieldset>
+
+        <label for="course">Course</label>
+        <select id="course" name="course">
+          <option value="">-- Select --</option>
+          <option>B.E</option><option>BCA</option><option>MCA</option><option>M.Tech</option>
+        </select>
+
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" maxlength="250"></textarea>
+
+        <label><input type="checkbox" name="agree" value="yes"> I confirm that the details are correct</label>
+
+        <div id="errors" role="alert"></div>
+        <button type="submit" class="btn">Register</button>
+        <button type="reset" class="btn alt">Clear</button>
+      </form>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <h1>Registration Successful</h1>
+      <p id="regInfo"></p>
+      <table><tbody id="details"></tbody></table>
+      <button type="button" class="btn" id="print">Print</button>
+      <button type="button" class="btn alt" id="again">New Registration</button>
+    </section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
